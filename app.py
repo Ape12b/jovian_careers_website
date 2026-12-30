@@ -1,11 +1,11 @@
-from flask import Flask, render_template, request, redirect, url_for, flash, jsonify
+from flask import Flask, render_template, jsonify
 
 app = Flask(__name__)
 
 JOBS = [{
     'id': 1,
     "Name": "Data Scientist",
-    "Location": "Bangaluru, India"
+    "Location": "Bengaluru, India"
 }, {
     'id': 2,
     "Name": "Data Analyst",
@@ -36,5 +36,14 @@ def jobs():
   return jsonify(JOBS)
 
 
+@app.route('/jobs/<int:job_id>')
+def job_detail(job_id):
+    """Return one fixture record; no application submission is implemented."""
+    job = next((item for item in JOBS if item["id"] == job_id), None)
+    if job is None:
+        return jsonify({"error": "Job not found"}), 404
+    return jsonify(job)
+
+
 if __name__ == "__main__":
-  app.run(host='0.0.0.0', debug=True)
+    app.run(host="127.0.0.1", debug=False)
